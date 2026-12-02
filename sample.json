@@ -1,0 +1,24 @@
+{
+  "event": "2026",
+  "owner_id": 1001,
+  "members": {
+    "1001": {
+      "id": 1001, "name": "alexgaaranes", "stars": 3, "local_score": 17, "last_star_ts": 1764655200,
+      "completion_day_level": {
+        "1": {"1": {"get_star_ts": 1764566400, "star_index": 1}, "2": {"get_star_ts": 1764567000, "star_index": 2}},
+        "2": {"1": {"get_star_ts": 1764655200, "star_index": 3}}
+      }
+    },
+    "1002": {
+      "id": 1002, "name": "a-very-long-display-name-here", "stars": 4, "local_score": 20, "last_star_ts": 1764660000,
+      "completion_day_level": {
+        "1": {"1": {"get_star_ts": 1764570000, "star_index": 4}, "2": {"get_star_ts": 1764571000, "star_index": 5}},
+        "2": {"1": {"get_star_ts": 1764659000, "star_index": 6}, "2": {"get_star_ts": 1764660000, "star_index": 7}}
+      }
+    },
+    "1003": {
+      "id": 1003, "name": null, "stars": 0, "local_score": 0, "last_star_ts": 0,
+      "completion_day_level": {}
+    }
+  }
+}

@@ -1,0 +1,26 @@
+name: Update AoC leaderboard
+
+on:
+  schedule:
+    # Every 30 minutes during December (UTC). AoC asks for no more than one request per 15 minutes.
+    - cron: "*/30 * * 12 *"
+  workflow_dispatch:
+
+concurrency:
+  group: leaderboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update Discord message
+        run: python3 leaderboard.py
+        env:
+          AOC_SESSION: ${{ secrets.AOC_SESSION }}
+          AOC_LEADERBOARD_ID: ${{ secrets.AOC_LEADERBOARD_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_MESSAGE_ID: ${{ vars.DISCORD_MESSAGE_ID }}
+          AOC_YEAR: ${{ vars.AOC_YEAR }}
