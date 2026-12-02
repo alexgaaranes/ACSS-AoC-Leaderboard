@@ -5,6 +5,7 @@ Configuration (environment variables):
   AOC_SESSION          AoC `session` cookie (required unless --input is used)
   AOC_LEADERBOARD_ID   private leaderboard ID (required unless --input is used)
   AOC_YEAR             event year (default: current year in December, otherwise last year)
+  AOC_JOIN_CODE        private leaderboard invite code to show in the message (optional)
   AOC_USER_AGENT       contact info sent to AoC, as its maintainer asks of automated tools
   DISCORD_WEBHOOK_URL  Discord channel webhook URL (required unless --dry-run)
   DISCORD_MESSAGE_ID   message to edit; if empty, a new message is posted and its ID printed
@@ -60,7 +61,7 @@ def day_stars(member, day):
     return len(levels)
 
 
-def render(data):
+def render(data, join_code=None):
     members = list(data["members"].values())
     members.sort(key=lambda m: (-m.get("local_score", 0), -m.get("stars", 0),
                                 m.get("last_star_ts") or float("inf")))
@@ -82,13 +83,16 @@ def render(data):
             line += " " + "".join(star_chars[day_stars(m, d)] for d in range(1, days + 1))
         lines.append(line)
 
-    updated = f"Updated <t:{int(dt.datetime.now(dt.timezone.utc).timestamp())}:R> · ★ both parts · ☆ part 1"
+    footer = f"Updated <t:{int(dt.datetime.now(dt.timezone.utc).timestamp())}:R> · ★ both parts · ☆ part 1"
+    if join_code:
+        footer = (f"**Join:** enter `{join_code}` at "
+                  f"https://adventofcode.com/{data.get('event', '')}/leaderboard/private\n{footer}")
 
     def build(shown):
         body = "\n".join([header] + lines[:shown])
         if shown < len(lines):
             body += f"\n… and {len(lines) - shown} more"
-        return f"```\n{body}\n```\n{updated}"
+        return f"```\n{body}\n```\n{footer}"
 
     shown = len(lines)
     description = build(shown)
@@ -97,7 +101,7 @@ def render(data):
         description = build(shown)
 
     if not members:
-        description = f"No one has joined yet.\n{updated}"
+        description = f"No one has joined yet.\n{footer}"
 
     return {
         "title": f"🎄 Advent of Code {data.get('event', '')} Leaderboard",
@@ -150,7 +154,7 @@ def main():
         data = fetch_leaderboard(env("AOC_YEAR") or default_year(), leaderboard_id, session,
                                  env("AOC_USER_AGENT") or DEFAULT_USER_AGENT)
 
-    embed = render(data)
+    embed = render(data, env("AOC_JOIN_CODE"))
 
     if args.dry_run:
         print(embed["title"])

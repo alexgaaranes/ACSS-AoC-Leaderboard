@@ -23,7 +23,9 @@ Ranking is by AoC local score, then stars, then who got their last star first.
 6. **Repository variable** (same page, *Variables* tab): `DISCORD_MESSAGE_ID` = that ID.
    From now on every run edits that message.
 
-Optional variable: `AOC_YEAR` (defaults to the current year in December).
+Optional variables:
+- `AOC_JOIN_CODE` — invite code shown in the message so people can join (e.g. `4169070-a7697554`).
+- `AOC_YEAR` — defaults to the current year in December.
 
 ## Local testing
 

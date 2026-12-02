@@ -24,3 +24,4 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_MESSAGE_ID: ${{ vars.DISCORD_MESSAGE_ID }}
           AOC_YEAR: ${{ vars.AOC_YEAR }}
+          AOC_JOIN_CODE: ${{ vars.AOC_JOIN_CODE }}
