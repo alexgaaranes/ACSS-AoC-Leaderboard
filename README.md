@@ -9,7 +9,8 @@ Ranking is by AoC local score, then stars, then who got their last star first.
 ## Setup
 
 1. **Private leaderboard** — create one on adventofcode.com and have everyone join with the
-   invite code. The leaderboard ID is the number in its URL.
+   invite code. The leaderboard ID is the number in its URL — the part of the invite code
+   before the dash (`4169070` for `4169070-a7697554`).
 2. **AoC session cookie** — while logged in to adventofcode.com, open dev tools →
    Application/Storage → Cookies → copy the `session` value. It lasts about a month.
 3. **Discord webhook** — channel settings → Integrations → Webhooks → New Webhook → Copy URL.
